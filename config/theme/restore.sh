@@ -22,7 +22,7 @@ fi
 
 $aur_helper -S --needed waypaper --noconfirm
 
-backup_archive="$(pwd)/sway-rice-backup.tar.gz"
+backup_archive="~/sway-rice-backup.tar.gz"
 
 if [ -f "$backup_archive" ]; then
     echo "-> restoring configs from $backup_archive..."
