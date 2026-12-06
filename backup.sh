@@ -19,6 +19,7 @@ tar -czvf "$backup_target" -C "$HOME" \
     .config/swaync \
     .config/waypaper \
     .config/theme \
+    .config/swaylock \
     .config/starship.toml
 
 echo -e "${GREEN}-> backup complete!${NC}"
