@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
 set -e
 
+# Colors
+CYAN='\033[0;36m'
+GREEN='\033[0;32m'
+NC='\033[0m'
+
 backup_target="$HOME/sway-rice-backup.tar.gz"
 
-echo "=== creating backup at $backup_target ==="
+echo -e "${CYAN}=== creating backup at $backup_target ===${NC}"
 
 tar -czvf "$backup_target" -C / \
     home/$(whoami)/.config/sway \
@@ -16,4 +21,4 @@ tar -czvf "$backup_target" -C / \
     home/$(whoami)/.config/theme \
     home/$(whoami)/.config/starship.toml 2>/dev/null
 
-echo "-> backup complete!"
+echo -e "${GREEN}-> backup complete!${NC}"
