@@ -248,10 +248,9 @@ include /etc/sway/config.d/*
 # output * bg ~/Pictures/wallpaper.jpg fill
 
 # Bar & Notifications
-# bar {
-#     swaybar_command waybar
-# }
 exec swaync
+exec ~/.config/theme/gen-colors.py
+exec waybar
 
 # Launcher
 bindsym $mod+space exec fuzzel
