@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 set -e
 
 # Colors
@@ -42,7 +43,7 @@ $aur_helper -S --needed waypaper --noconfirm
 # 4. copy configuration files to ~/.config
 echo -e "${CYAN}-> copying dotfiles to ~/.config...${NC}"
 mkdir -p ~/.config
-cp -r config/* ~/.config/
+cp -r "$SCRIPT_DIR/config/"* ~/.config/
 
 # 5. make all custom scripts executable
 if [ -d ~/.config/theme ]; then

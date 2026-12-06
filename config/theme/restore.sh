@@ -1,7 +1,14 @@
 #!/usr/bin/env bash
 set -e
 
-echo "=== installing sway dependencies & waypaper ==="
+# Colors
+CYAN='\033[0;36m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+RED='\033[0;31m'
+NC='\033[0m'
+
+echo -e "${CYAN}=== installing sway dependencies & waypaper ===${NC}"
 
 sudo pacman -S --needed \
     sway swaybg swayidle swaylock foot waybar fuzzel awww swaync \
@@ -11,8 +18,12 @@ sudo pacman -S --needed \
     git base-devel
 
 if ! command -v yay &> /dev/null && ! command -v paru &> /dev/null; then
-    git clone https://aur.archlinux.org/yay-bin.git /tmp/yay-bin
-    cd /tmp/yay-bin && makepkg -si --noconfirm && cd ~ && rm -rf /tmp/yay-bin
+    echo -e "${YELLOW}-> no AUR helper found. installing yay-bin...${NC}"
+    (
+        git clone https://aur.archlinux.org/yay-bin.git /tmp/yay-bin
+        cd /tmp/yay-bin && makepkg -si --noconfirm
+    )
+    rm -rf /tmp/yay-bin
 fi
 
 aur_helper="yay"
@@ -20,15 +31,16 @@ if command -v paru &> /dev/null; then
     aur_helper="paru"
 fi
 
+echo -e "${CYAN}-> installing waypaper via $aur_helper...${NC}"
 $aur_helper -S --needed waypaper --noconfirm
 
 backup_archive="$HOME/sway-rice-backup.tar.gz"
 
 if [ -f "$backup_archive" ]; then
-    echo "-> restoring configs from $backup_archive..."
+    echo -e "${CYAN}-> restoring configs from $backup_archive...${NC}"
     tar -xzvf "$backup_archive" -C "$HOME"
-    echo "-> done! restart sway with super + shift + c"
+    echo -e "${GREEN}-> done! restart sway with super + shift + c${NC}"
 else
-    echo "-> error: $backup_archive not found :("
+    echo -e "${RED}-> error: $backup_archive not found :(${NC}"
     exit 1
 fi
