@@ -28,6 +28,7 @@ run these commands on a fresh Arch or CachyOS install to pull dependencies, set 
 ```bash
 git clone https://github.com/bunnbunnxox/bunns-dots.git
 cd bunns-dots
+chmod +x install.sh
 ./install.sh
 ```
 
