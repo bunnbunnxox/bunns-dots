@@ -24,6 +24,7 @@ window#waybar {
 #tray,
 #custom-power,
 #mpd,
+#custom-notifications,
 #language {
     background-color: @pill_bg;
     color: @fg;
@@ -63,6 +64,18 @@ window#waybar {
 #memory:hover,
 #battery:hover,
 #custom-power:hover {
+    background-color: @accent;
+    color: #111622;
+}
+#custom-notifications {
+    padding: 0 10px;
+    color: @fg;
+    background-color: transparent;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+#custom-notifications:hover {
     background-color: @accent;
     color: #111622;
 }
