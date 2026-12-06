@@ -14,6 +14,7 @@
         "battery",
         "clock",
         "tray",
+        "custom/notification",
         "custom/power"
     ],
     "sway/window": {
@@ -60,6 +61,13 @@
     },
     "tray": {
         "spacing": 8
+    },
+    "custom/notifications": {
+        "format": "󰂚 {}",
+        "exec": "swaync-client -c",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d",
+        "tooltip": false
     },
     "custom/power": {
         "format": "⏻ ",
