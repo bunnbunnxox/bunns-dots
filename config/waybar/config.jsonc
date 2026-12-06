@@ -14,7 +14,7 @@
         "battery",
         "clock",
         "tray",
-        "custom/notification",
+        "custom/notifications",
         "custom/power"
     ],
     "sway/window": {
