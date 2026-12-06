@@ -255,7 +255,8 @@ exec waybar
 # Launcher
 bindsym $mod+space exec fuzzel
 
-# Waypaper
+# Wallpaper daemon & Waypaper
+exec awww-daemon
 exec waypaper --restore
 bindsym $mod+Shift+w exec waypaper
 
