@@ -288,6 +288,32 @@ if os.path.exists(starship_toml_path):
     with open(starship_toml_path, "w") as f:
         f.write(toml_content)
 
+swaync_dir = os.path.expanduser("~/.config/swaync")
+os.makedirs(swaync_dir, exist_ok=True)
+
+swaync_css = f"""* {{
+  font-family: "JetBrainsMono Nerd Font", monospace;
+}}
+
+.control-center {{
+  background-color: {pill_rgba};
+  border: 1px solid {ac_hex};
+  border-radius: 12px;
+  color: {fg_hex};
+}}
+
+.notification {{
+  background-color: {pill_rgba};
+  border: 1px solid {ac_hex};
+  border-radius: 8px;
+  color: {fg_hex};
+  margin: 6px;
+}}
+"""
+
+with open(os.path.join(swaync_dir, "style.css"), "w") as f:
+    f.write(swaync_css)
+
 subprocess.run(["swaync-client", "-rs"], check=False)
 subprocess.run(["swaync-client", "-R"], check=False)
 print("Updated Waybar, Sway, Swaylock, Fuzzel, SwayNC, and Starship!")
