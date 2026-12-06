@@ -29,7 +29,7 @@ fi
 
 # 3. install waypaper from the AUR
 echo "-> installing waypaper from AUR using $aur_helper..."
-$aur_helper -S --needed waypaper-git --noconfirm
+$aur_helper -S --needed waypaper --noconfirm
 
 # 4. copy configuration files to ~/.config
 echo "-> copying dotfiles to ~/.config..."
