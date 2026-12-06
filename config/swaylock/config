@@ -1,0 +1,14 @@
+image=/home/$HOME/Pictures/Wallpapers/ooh.jpg
+scaling=fill
+indicator-radius=90
+indicator-thickness=8
+ring-color=c2cce5ff
+key-hl-color=ffffffcc
+inside-color=181e2cdd
+text-color=e6edf7ff
+line-color=00000000
+separator-color=00000000
+inside-ver-color=c2cce5cc
+ring-ver-color=c2cce5ff
+inside-wrong-color=f38ba8dd
+ring-wrong-color=f38ba8ff

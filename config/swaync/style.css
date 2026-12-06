@@ -1,0 +1,102 @@
+@keyframes shrink-bar {
+  from { background-size: 100% 3px; }
+  to { background-size: 0% 3px; }
+}
+
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+}
+
+.notification-row {
+  outline: none;
+  margin: 6px 12px;
+  background: transparent;
+}
+
+.notification-row:hover,
+.notification-row:focus {
+  background: transparent;
+}
+
+.notification-background {
+  background: transparent;
+  padding: 0;
+}
+
+.notification {
+  background-color: #66718acc;
+  color: #e6edf7;
+  border: 2px solid #c2cce5;
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+  background-image: linear-gradient(#c2cce5, #c2cce5);
+  background-repeat: no-repeat;
+  background-position: bottom left;
+  animation: shrink-bar 5s linear forwards;
+  transition: background-color 0.15s ease-in-out;
+}
+
+.notification:hover,
+.notification-row:hover .notification,
+.notification-row:focus .notification {
+  background-color: #66718aff;
+  color: #e6edf7;
+}
+
+.notification-default-action,
+.notification-default-action:hover,
+.notification-content,
+.notification-content:hover,
+.inline-reply,
+.notification-action,
+.notification-action:hover {
+  background: transparent;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  border: none;
+}
+
+.summary {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e6edf7;
+}
+
+.body {
+  font-size: 12px;
+  color: #e6edf7;
+  opacity: 0.9;
+}
+
+.close-button {
+  background-color: #c2cce555;
+  color: #e6edf7;
+  border-radius: 50%;
+  border: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.close-button:hover {
+  background-color: #c2cce5;
+  color: #111622;
+}
+
+.control-center {
+  background-color: #66718af2;
+  color: #e6edf7;
+  border: 2px solid #c2cce5;
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.widget-title > button {
+  background-color: #c2cce5;
+  color: #111622;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-weight: 600;
+  border: none;
+}

@@ -1,0 +1,69 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 38,
+    "modules-left": [
+        "sway/workspaces",
+        "sway/window"
+    ],
+    "modules-right": [
+        "cpu",
+        "memory",
+        "pulseaudio",
+        "network",
+        "battery",
+        "clock",
+        "tray",
+        "custom/power"
+    ],
+    "sway/window": {
+        "max-length": 45
+    },
+    "cpu": {
+        "format": "  {usage}%",
+        "interval": 3
+    },
+    "memory": {
+        "format": "  {percentage}%",
+        "interval": 5
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 muted",
+        "format-icons": {
+            "default": ["", "", ""]
+        },
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+    },
+    "network": {
+        "format-wifi": "  {essid}",
+        "format-ethernet": "󰈀 connected",
+        "format-disconnected": "󰖪 offline",
+        "tooltip-format": "{ifname}: {ipaddr}",
+        "on-click": "/home/$HOME/.config/waybar/wifi-menu.sh"
+    },
+    "battery": {
+        "states": {
+            "warning": 25,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "clock": {
+        "format": "  {:%I:%M %p}",
+        "format-alt": "  {:%I:%M:%S %p}",
+        "interval": 1,
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "tray": {
+        "spacing": 8
+    },
+    "custom/power": {
+        "format": "⏻ ",
+        "tooltip": false,
+        "on-click": "printf 'Logout\nSuspend\nReboot\nShutdown' | fuzzel --dmenu -l 4 | xargs -I{} sh -c 'case {} in Logout) swaymsg exit;; Suspend) systemctl suspend;; Reboot) systemctl reboot;; Shutdown) systemctl poweroff;; esac'"
+    }
+}
