@@ -4,7 +4,7 @@ set -e
 echo "=== installing sway dependencies & waypaper ==="
 
 sudo pacman -S --needed \
-    sway swaybg swayidle swaylock foot waybar fuzzel swaync \
+    sway swaybg swayidle swaylock foot waybar fuzzel awww swaync \
     grim slurp wl-clipboard cliphist satty starship \
     python-pillow xorg-xwayland xdg-desktop-portal \
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk fastfetch \
@@ -20,7 +20,7 @@ if command -v paru &> /dev/null; then
     aur_helper="paru"
 fi
 
-$aur_helper -S --needed waypaper-git --noconfirm
+$aur_helper -S --needed waypaper --noconfirm
 
 backup_archive="$(pwd)/sway-rice-backup.tar.gz"
 
