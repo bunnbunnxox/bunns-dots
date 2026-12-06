@@ -309,6 +309,17 @@ swaync_css = f"""* {{
   color: {fg_hex};
   margin: 6px;
 }}
+
+.notification-group {{
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}}
+
+.notification-group-header {{
+  background-color: transparent;
+  color: {fg_hex};
+}}
 """
 
 with open(os.path.join(swaync_dir, "style.css"), "w") as f:
