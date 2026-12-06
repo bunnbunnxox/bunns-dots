@@ -1,4 +1,4 @@
-image=/home/$HOME/Pictures/Wallpapers/ooh.jpg
+image=$HOME/Pictures/Wallpapers/ooh.jpg
 scaling=fill
 indicator-radius=90
 indicator-thickness=8
