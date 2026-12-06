@@ -4,7 +4,7 @@
 
 ![GitHub last commit](https://img.shields.io/github/last-commit/bunnbunnxox/bunns-dots?style=for-the-badge&labelColor=101418&color=f5c2e7)
 ![GitHub Repo stars](https://img.shields.io/github/stars/bunnbunnxox/bunns-dots?style=for-the-badge&labelColor=101418&color=89b4fa)
-![Arch Linux](https://img.shields.io/badge/arch%20linux-cachyos-1793d1?style=for-the-badge&logo=arch-linux&logoColor=ffffff&labelColor=101418)
+![Sway](https://img.shields.io/badge/arch%20linux-sway-1793d1?style=for-the-badge&logo=arch-linux&logoColor=ffffff&labelColor=101418)
 
 </div>
 
@@ -19,11 +19,12 @@
 - **launcher:** [`Fuzzel`](https://codeberg.org/dnkl/fuzzel)
 - **terminal & shell:** [`Foot`](https://codeberg.org/dnkl/foot) & [`Fish`](https://fishshell.com)
 - **prompt:** [`Starship`](https://starship.rs) (pastel powerline style)
-- **dynamic theming:** a custom python script (`gen-colors.py`) that reads your current [`Waypaper`](https://github.com/anufrievroman/waypaper) wallpaper using Pillow to auto-generate matching color palettes for your window borders, Waybar, Swaylock, Fuzzel, SwayNC, and terminal OSC escape sequences.
+- **wallpaper & dynamic theming:** [`Waypaper`](https://github.com/anufrievroman/waypaper) + `awww` for smooth animated wallpaper transitions, paired with a custom python script (`gen-colors.py`) that uses Pillow to auto-generate matching color palettes for your window borders, Waybar, Swaylock, Fuzzel, SwayNC, and terminal OSC escape sequences.
+
 
 ## 📦 installation
 
-run these commands on a fresh Arch or CachyOS install to pull dependencies, set up the AUR helper (`yay`), and copy your configs right into place:
+run these commands on a fresh Arch Linux (or Arch-based) install to pull dependencies, set up the AUR helper (`yay`), and copy your configs right into place:
 
 ```bash
 git clone https://github.com/bunnbunnxox/bunns-dots.git
@@ -31,6 +32,80 @@ cd bunns-dots
 chmod +x install.sh
 ./install.sh
 ```
+
+## ⌨️ keybindings
+
+<table>
+  <tr>
+    <th>category</th>
+    <th>shortcut</th>
+    <th>action</th>
+  </tr>
+  <tr>
+    <td rowspan="5"><b>apps & tools</b></td>
+    <td><kbd>Super</kbd> + <kbd>Return</kbd></td>
+    <td>open terminal (<code>foot</code>)</td>
+  </tr>
+  <tr>
+    <td><kbd>Super</kbd> + <kbd>d</kbd> / <kbd>Space</kbd></td>
+    <td>open app launcher (<code>fuzzel</code>)</td>
+  </tr>
+  <tr>
+    <td><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>w</kbd></td>
+    <td>open wallpaper picker (<code>waypaper</code>)</td>
+  </tr>
+  <tr>
+    <td><kbd>Super</kbd> + <kbd>t</kbd></td>
+    <td>toggle light / dark theme mode</td>
+  </tr>
+  <tr>
+    <td><kbd>Super</kbd> + <kbd>/</kbd></td>
+    <td>search all active keybindings</td>
+  </tr>
+  <tr>
+    <td rowspan="4"><b>utilities</b></td>
+    <td><kbd>Print</kbd></td>
+    <td>fullscreen screenshot + annotate</td>
+  </tr>
+  <tr>
+    <td><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>s</kbd></td>
+    <td>region screenshot + annotate</td>
+  </tr>
+  <tr>
+    <td><kbd>Super</kbd> + <kbd>v</kbd></td>
+    <td>clipboard history (<code>cliphist</code>)</td>
+  </tr>
+  <tr>
+    <td><kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>v</kbd></td>
+    <td>delete clipboard entry</td>
+  </tr>
+  <tr>
+    <td rowspan="6"><b>window & session</b></td>
+    <td><kbd>Super</kbd> + <kbd>q</kbd></td>
+    <td>close focused window</td>
+  </tr>
+  <tr>
+    <td><kbd>Super</kbd> + <kbd>f</kbd></td>
+    <td>toggle fullscreen</td>
+  </tr>
+  <tr>
+    <td><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd></td>
+    <td>toggle floating mode</td>
+  </tr>
+  <tr>
+    <td><kbd>Super</kbd> + <kbd>Escape</kbd></td>
+    <td>lock screen (<code>swaylock</code>)</td>
+  </tr>
+  <tr>
+    <td><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>c</kbd></td>
+    <td>reload sway config</td>
+  </tr>
+  <tr>
+    <td><kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>e</kbd></td>
+    <td>exit sway session</td>
+  </tr>
+</table>
+
 
 ## 🎨 theming & wallpapers
 
@@ -42,4 +117,10 @@ to create a quick local snapshot of your active config state into a tarball, jus
 
 ```bash
 ./backup.sh
+```
+
+to restore that snapshot later:
+
+```bash
+~/.config/theme/restore.sh
 ```
