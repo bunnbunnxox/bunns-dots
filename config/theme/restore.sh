@@ -26,7 +26,7 @@ backup_archive="$HOME/sway-rice-backup.tar.gz"
 
 if [ -f "$backup_archive" ]; then
     echo "-> restoring configs from $backup_archive..."
-    tar -xzvf "$backup_archive" -C "$HOME" /
+    tar -xzvf "$backup_archive" -C "$HOME"
     echo "-> done! restart sway with super + shift + c"
 else
     echo "-> error: $backup_archive not found :("
