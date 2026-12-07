@@ -249,14 +249,13 @@ include /etc/sway/config.d/*
 
 # Bar & Notifications
 exec swaync
-exec ~/.config/theme/gen-colors.py
+exec python3 ~/.config/waybar/gen-colors.py
 exec waybar
 
 # Launcher
 bindsym $mod+space exec fuzzel
 
-# Wallpaper daemon & Waypaper
-exec awww-daemon
+# Wallpaper & Waypaper
 exec waypaper --restore
 bindsym $mod+Shift+w exec waypaper
 

@@ -15,13 +15,29 @@ else:
                         break
     except Exception:
         pass
-    wp_path = os.path.expanduser(wp_path)
+
+wp_path = os.path.expanduser(wp_path)
 
 if not os.path.exists(wp_path):
     print(f"Error: Wallpaper not found at {wp_path}")
     sys.exit(1)
 
-img = Image.open(wp_path).convert("RGB").resize((64, 64))
+# extract a static frame if the wallpaper is a video (for Pillow & Swaylock)
+video_exts = (".mp4", ".mkv", ".webm", ".mov", ".avi")
+if wp_path.lower().endswith(video_exts):
+    cache_dir = os.path.expanduser("~/.cache")
+    os.makedirs(cache_dir, exist_ok=True)
+    img_path = os.path.join(cache_dir, "current_wp_frame.png")
+    subprocess.run(
+        ["ffmpeg", "-y", "-i", wp_path, "-vframes", "1", "-q:v", "2", img_path],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=True,
+    )
+else:
+    img_path = wp_path
+
+img = Image.open(img_path).convert("RGB").resize((64, 64))
 pixels = sorted(list(img.get_flattened_data() if hasattr(img, "get_flattened_data") else img.getdata()), key=lambda c: sum(c))
 
 dark_bg = pixels[int(len(pixels) * 0.12)]
@@ -41,7 +57,6 @@ try:
 except Exception:
     mode = "light"
 
-# High-contrast foreground and background definitions for crisp readability
 current_bg = dark_bg if mode == "dark" else light_bg
 current_bg_hex = hex_c(current_bg)
 
@@ -49,7 +64,7 @@ if mode == "dark":
     fg_hex = "#e6edf7"
     pill_rgba = f"rgba({dark_bg[0]}, {dark_bg[1]}, {dark_bg[2]}, 0.90)"
 else:
-    fg_hex = "#1e1e2e"        # Crisp deep dark text for clear light mode readability
+    fg_hex = "#1e1e2e"
     pill_rgba = f"rgba({light_bg[0]}, {light_bg[1]}, {light_bg[2]}, 0.95)"
 
 light_css = f"""@define-color pill_bg rgba({light_bg[0]}, {light_bg[1]}, {light_bg[2]}, 0.95);
@@ -72,7 +87,7 @@ with open(f"{base}/colors-dark.css", "w") as f:
 
 shutil.copy(f"{base}/colors-{mode}.css", f"{base}/colors.css")
 
-# --- Sync GTK Theme setting for Mousepad / Waypaper ---
+# --- Sync GTK Theme setting ---
 gtk_pref = "prefer-dark" if mode == "dark" else "prefer-light"
 gtk_theme_name = "Adwaita-dark" if mode == "dark" else "Adwaita"
 subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", "color-scheme", gtk_pref], check=False)
@@ -98,13 +113,13 @@ os.makedirs(sway_border_dir, exist_ok=True)
 with open(os.path.join(sway_border_dir, "border-colors.conf"), "w") as f:
     f.write(sway_borders)
 
-# --- Swaylock ---
+# --- Swaylock (uses img_path so video wallpapers still give a valid lockscreen image!) ---
 in_col = "181e2cdd" if mode == "dark" else "f4f8fccd"
 txt_col = "e6edf7ff" if mode == "dark" else "0b0f19ff"
 
 swaylock_dir = os.path.expanduser("~/.config/swaylock")
 os.makedirs(swaylock_dir, exist_ok=True)
-lock_cfg = f"""image={wp_path}
+lock_cfg = f"""image={img_path}
 scaling=fill
 indicator-radius=90
 indicator-thickness=8
@@ -158,7 +173,7 @@ border={ac_raw}ff
 with open(os.path.join(fuzzel_dir, "fuzzel.ini"), "w") as f:
     f.write(fuzzel_cfg)
 
-# --- Dynamic Starship Config (Official Pastel Powerline Preset) ---
+# --- Dynamic Starship Config ---
 starship_toml_path = os.path.expanduser("~/.config/starship.toml")
 subprocess.run(["starship", "preset", "pastel-powerline", "-o", starship_toml_path, "--force"], check=False)
 

@@ -16,10 +16,10 @@
 
 - **window manager:** [`Sway`](https://swaywm.org) (Wayland)
 - **bar & notifications:** `Waybar` & `SwayNC` (with smooth opacity hover effects and dynamic pill styles)
-- **launcher:** [`Fuzzel`](https://codeberg.org/dnkl/fuzzel)
-- **terminal & shell:** [`Foot`](https://codeberg.org/dnkl/foot) & [`Fish`](https://fishshell.com)
+- **launcher:** [`Fuzzel`](https://codeberg.org)
+- **terminal & shell:** [`Foot`](https://codeberg.org) & [`Fish`](https://fishshell.com)
 - **prompt:** [`Starship`](https://starship.rs) (pastel powerline style)
-- **wallpaper & dynamic theming:** [`Waypaper`](https://github.com/anufrievroman/waypaper) + `awww` for smooth animated wallpaper transitions, paired with a custom python script (`gen-colors.py`) that uses Pillow to auto-generate matching color palettes for your window borders, Waybar, Swaylock, Fuzzel, SwayNC, and terminal OSC escape sequences.
+- **wallpaper & dynamic theming:** [`Waypaper`](https://github.com) + [`gSlapper`](https://github.com) for lightweight image & `.mp4` video wallpapers, paired with a custom python script (`gen-colors.py`) using Pillow & `ffmpeg` to auto-generate matching color palettes for your window borders, Waybar, Swaylock, Fuzzel, SwayNC, and terminal OSC escape sequences.
 
 
 ## 📦 installation
@@ -27,7 +27,7 @@
 run these commands on a fresh Arch Linux (or Arch-based) install to pull dependencies, set up the AUR helper (`yay`), and copy your configs right into place:
 
 ```bash
-git clone https://github.com/bunnbunnxox/bunns-dots.git
+git clone https://github.com
 cd bunns-dots
 chmod +x install.sh
 ./install.sh
@@ -109,7 +109,7 @@ chmod +x install.sh
 
 ## 🎨 theming & wallpapers
 
-wallpapers are managed via Waypaper. whenever you switch your wallpaper or toggle between light and dark mode using your custom keybind (`Super + t`), everything syncs automatically and reloads your Sway borders and widgets instantly!
+wallpapers (both static images and `.mp4` videos) are managed via Waypaper and `gSlapper`. whenever you switch your wallpaper or toggle between light and dark mode using your custom keybind (`Super + t`), everything syncs automatically and reloads your Sway borders and widgets instantly!
 
 ## 💾 backups
 

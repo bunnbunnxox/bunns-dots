@@ -11,11 +11,12 @@ NC='\033[0m'
 echo -e "${CYAN}=== installing sway dependencies & waypaper ===${NC}"
 
 sudo pacman -S --needed \
-    sway swaybg swayidle swaylock foot waybar fuzzel awww swaync \
+    sway swaybg swayidle swaylock foot waybar fuzzel swaync \
     grim slurp wl-clipboard cliphist satty starship \
     python-pillow xorg-xwayland xdg-desktop-portal \
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk fastfetch \
-    git base-devel
+    gst-libav git base-devel
+
 
 if ! command -v yay &> /dev/null && ! command -v paru &> /dev/null; then
     echo -e "${YELLOW}-> no AUR helper found. installing yay-bin...${NC}"
@@ -31,8 +32,10 @@ if command -v paru &> /dev/null; then
     aur_helper="paru"
 fi
 
-echo -e "${CYAN}-> installing waypaper via $aur_helper...${NC}"
-$aur_helper -S --needed waypaper --noconfirm
+echo -e "${CYAN}-> installing waypaper and gslapper via AUR using $aur_helper...${NC}"
+$aur_helper -Rns waypaper waypaper-git gslapper --noconfirm 2>/dev/null || true
+$aur_helper -S --needed waypaper gslapper --noconfirm
+
 
 backup_archive="$HOME/sway-rice-backup.tar.gz"
 
