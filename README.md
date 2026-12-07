@@ -19,7 +19,7 @@
 - **launcher:** [`Fuzzel`](https://codeberg.org)
 - **terminal & shell:** [`Foot`](https://codeberg.org) & [`Fish`](https://fishshell.com)
 - **prompt:** [`Starship`](https://starship.rs) (pastel powerline style)
-- **wallpaper & dynamic theming:** [`Waypaper`](https://github.com) + [`gSlapper`](https://github.com) for lightweight image & `.mp4` video wallpapers, paired with a custom python script (`gen-colors.py`) using Pillow & `ffmpeg` to auto-generate matching color palettes for your window borders, Waybar, Swaylock, Fuzzel, SwayNC, and terminal OSC escape sequences.
+- **wallpaper & dynamic theming:** [`Waypaper`](https://github.com/anufrievroman/waypaper) + [`gSlapper`](https://github.com/Nomadcxx/gSlapper) for lightweight image & `.mp4` video wallpapers, paired with a custom python script (`gen-colors.py`) using Pillow & `ffmpeg` to auto-generate matching color palettes for your window borders, Waybar, Swaylock, Fuzzel, SwayNC, and terminal OSC escape sequences.
 
 
 ## 📦 installation

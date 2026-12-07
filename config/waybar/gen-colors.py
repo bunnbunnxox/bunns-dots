@@ -233,6 +233,59 @@ swaync_css = f"""* {{
 with open(os.path.join(swaync_dir, "style.css"), "w") as f:
     f.write(swaync_css)
 
+# sync terminal OSC palette
+import colorsys
+
+r, g, b = [c / 255.0 for c in accent]
+h, l, s = colorsys.rgb_to_hls(r, g, b)
+base_sat = max(0.35, min(0.75, s))
+base_lit = 0.68 if mode == "dark" else 0.42
+
+def shifted_hex(hue_offset, sat_mult=1.0, lit_offset=0.0):
+    nh = (h + hue_offset) % 1.0
+    ns = max(0.08, min(0.90, base_sat * sat_mult))
+    nl = max(0.15, min(0.88, base_lit + lit_offset))
+    nr, ng, nb = colorsys.hls_to_rgb(nh, nl, ns)
+    return f"#{int(nr*255):02x}{int(ng*255):02x}{int(nb*255):02x}"
+
+ansi_16 = [
+    current_bg_hex,                          # 0: black (bg)
+    shifted_hex(-0.08, 1.1, 0.0),            # 1: red / warm shift
+    shifted_hex(0.28, 0.9, 0.02),            # 2: green / foliage shift
+    shifted_hex(0.12, 0.95, 0.04),           # 3: yellow / warm highlight
+    ac_hex,                                  # 4: blue / primary wallpaper accent
+    shifted_hex(-0.15, 1.0, 0.02),           # 5: magenta / secondary accent
+    shifted_hex(0.08, 0.95, 0.03),           # 6: cyan / analogous accent
+    fg_hex,                                  # 7: white (fg)
+    shifted_hex(0.0, 0.25, 0.14 if mode == "dark" else -0.14), # 8: bright black (comments)
+    shifted_hex(-0.08, 1.15, 0.07),          # 9: bright red
+    shifted_hex(0.28, 0.95, 0.07),           # 10: bright green
+    shifted_hex(0.12, 1.0, 0.08),            # 11: bright yellow
+    shifted_hex(0.0, 1.05, 0.08),            # 12: bright blue (bright accent)
+    shifted_hex(-0.15, 1.05, 0.08),          # 13: bright magenta
+    shifted_hex(0.08, 1.0, 0.08),            # 14: bright cyan
+    "#ffffff" if mode == "dark" else "#0b0f19", # 15: bright white
+]
+# ^had to ask AI to gen this because I was LAZZYYYYYYY^
+
+osc_palette = "".join(f"\033]4;{i};{col}\a" for i, col in enumerate(ansi_16))
+osc_full = f"{osc_palette}\033]10;{fg_hex}\a\033]11;{current_bg_hex}\a\033]12;{ac_hex}\a"
+
+seq_path = os.path.expanduser("~/.config/theme/sequences.txt")
+os.makedirs(os.path.dirname(seq_path), exist_ok=True)
+with open(seq_path, "w") as f:
+    f.write(osc_full)
+
+# Apply immediately to all currently open terminal windows
+import glob
+for pts in glob.glob("/dev/pts/[0-9]*"):
+    try:
+        with open(pts, "w") as tty:
+            tty.write(osc_full)
+    except Exception:
+        pass
+
+
 subprocess.run(["swaync-client", "-rs"], check=False)
 subprocess.run(["swaync-client", "-R"], check=False)
 subprocess.run(["swaymsg", "reload"], check=False)
